@@ -4,18 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohammed Alibrahim | Portfolio</title>
+
+    <meta name="description"
+        content="Mohammed Alibrahim's personal portfolio, projects, technical skills, and GitHub repositories.">
+
+    <title>Mohammed Alibrahim | Personal Portfolio</title>
+
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
 </head>
+
 <body>
 
     <!-- Navigation Bar -->
     <header>
         <nav class="navbar">
-            <h2 class="logo">Mohammed Alibrahim</h2>
+            <a href="#about" class="logo">MA.</a>
 
-            <ul class="nav-links">
+            <button
+                id="menu-toggle"
+                class="menu-toggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="nav-links">
+                &#9776;
+            </button>
+
+            <ul class="nav-links" id="nav-links">
                 <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#github">GitHub</a></li>
                 <li><a href="#contact">Contact</a></li>
@@ -30,44 +48,145 @@
     <main>
 
         <!-- About Me Section -->
-        <section id="about" class="section">
+        <section id="about" class="section hero">
             <div class="container">
-                <h1>Hello, I'm Mohammed Alibrahim</h1>
 
                 <p id="greeting" class="greeting"></p>
 
+                <p class="hero-label">WELCOME TO MY PORTFOLIO</p>
+
+                <h1>Mohammed Alibrahim</h1>
+
                 <p class="tagline">
-                    Student | Web Development Student
+                    Student | Technology & Web Development Student 
                 </p>
 
-                <p>
-                     I am a student at King Fahd University
+                <p class="hero-description">
+                    I am a student at King Fahd University
                     of Petroleum and Minerals (KFUPM).
                     I am a Management Information Systems 
                     student from Business school.
                 </p>
 
-                <a href="#projects" class="btn">
-                    View My Projects
-                </a>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn">
+                        Explore My Projects
+                    </a>
+
+                    <a href="https://github.com/M7MD-ALIBRAHIM"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-outline">
+                        GitHub Profile
+                    </a>
+                </div>
+
             </div>
         </section>
+
+
+        <!-- Technical Skills Section -->
+        <section id="skills" class="section">
+            <div class="container">
+
+                <h2>Technical Skills</h2>
+
+                <p class="section-description">
+                    Technologies and tools I use to develop
+                    interactive web applications.
+                </p>
+
+                <div class="skills-grid">
+
+                    <article class="skill-card">
+                        <span class="skill-icon">HTML</span>
+                        <h3>HTML5</h3>
+                        <p>
+                            Semantic structure, forms,
+                            and accessible web content.
+                        </p>
+                    </article>
+
+                    <article class="skill-card">
+                        <span class="skill-icon">CSS</span>
+                        <h3>CSS3</h3>
+                        <p>
+                            Responsive layouts, Grid,
+                            Flexbox, and animations.
+                        </p>
+                    </article>
+
+                    <article class="skill-card">
+                        <span class="skill-icon">JS</span>
+                        <h3>JavaScript</h3>
+                        <p>
+                            Dynamic content, event handling,
+                            validation, and application logic.
+                        </p>
+                    </article>
+
+                    <article class="skill-card">
+                        <span class="skill-icon">API</span>
+                        <h3>REST APIs</h3>
+                        <p>
+                            Fetching external data and
+                            handling asynchronous requests.
+                        </p>
+                    </article>
+
+                    <article class="skill-card">
+                        <span class="skill-icon">GIT</span>
+                        <h3>Git & GitHub</h3>
+                        <p>
+                            Version control, repositories,
+                            commits, and deployment.
+                        </p>
+                    </article>
+
+                    <article class="skill-card">
+                        <span class="skill-icon">AI</span>
+                        <h3>AI-Assisted Development</h3>
+                        <p>
+                            Responsible use of AI for
+                            development and problem-solving.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
 
         <!-- Projects Section -->
         <section id="projects" class="section">
             <div class="container">
+
                 <h2>My Projects</h2>
 
-                <p>
-                    Explore my projects using the
-                    filters and sorting options below.
+                <p class="section-description">
+                    Explore my work using the search,
+                    filtering, and sorting options.
                 </p>
+
+                <!-- Live Project Search -->
+                <div class="search-container">
+                    <label for="project-search">
+                        Search Projects
+                    </label>
+
+                    <input
+                        type="search"
+                        id="project-search"
+                        placeholder="Search by project name or description...">
+                </div>
 
                 <!-- Project Filters -->
                 <div class="filter-buttons">
+
                     <button
                         class="filter-btn active"
                         data-filter="all"
+                        aria-pressed="true"
                         type="button">
                         All Projects
                     </button>
@@ -75,6 +194,7 @@
                     <button
                         class="filter-btn"
                         data-filter="web"
+                        aria-pressed="false"
                         type="button">
                         Web Development
                     </button>
@@ -82,96 +202,165 @@
                     <button
                         class="filter-btn"
                         data-filter="games"
+                        aria-pressed="false"
                         type="button">
                         Games
                     </button>
+
                 </div>
 
                 <!-- Project Sorting -->
                 <div class="sort-container">
+
                     <label for="sort-projects">
                         Sort Projects:
                     </label>
 
                     <select id="sort-projects">
-                        <option value="default">
-                            Default Order
-                        </option>
-                        <option value="az">
-                            Name: A to Z
-                        </option>
-                        <option value="za">
-                            Name: Z to A
-                        </option>
+                        <option value="default">Default Order</option>
+                        <option value="az">Name: A to Z</option>
+                        <option value="za">Name: Z to A</option>
                     </select>
+
                 </div>
+
+                <p id="project-count" role="status">
+                    Showing 2 projects
+                </p>
 
                 <!-- Project Cards -->
                 <div class="projects-grid" id="projects-grid">
 
-                    <div class="project-card" data-category="web">
+                    <article class="project-card" data-category="web">
+
                         <div class="project-image">
-                            Project 1
+                            &lt;/&gt;
                         </div>
+
+                        <span class="project-category">
+                            Web Development
+                        </span>
 
                         <h3>Personal Portfolio Website</h3>
 
                         <p>
-                            A responsive personal portfolio
-                            website created using HTML,
-                            CSS, and JavaScript.
+                            A responsive and interactive portfolio
+                            website featuring API integration,
+                            project filtering, sorting, live search,
+                            and persistent theme preferences.
                         </p>
-                    </div>
 
-                    <div class="project-card" data-category="games">
-                        <div class="project-image">
-                            Project 2
+                        <div class="technology-tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                            <span>REST API</span>
                         </div>
+
+                        <a href="https://github.com/M7MD-ALIBRAHIM/201934750-Mohammed-Alibrahim-Assignment-4"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn">
+                            View Project
+                        </a>
+
+                    </article>
+
+                    <article class="project-card" data-category="games">
+
+                        <div class="project-image">
+                            BrainBites
+                        </div>
+
+                        <span class="project-category">
+                            Games
+                        </span>
 
                         <h3>BrainBites Puzzle Platform</h3>
 
                         <p>
-                            A web-based puzzle platform
-                            designed to provide interactive
-                            challenges and improve
-                            problem-solving skills.
+                            A web-based puzzle platform designed
+                            to provide interactive challenges
+                            and improve problem-solving skills
+                            through engaging activities.
                         </p>
-                    </div>
+
+                        <div class="technology-tags">
+                            <span>Web Application</span>
+                            <span>Interactive Design</span>
+                            <span>Games</span>
+                        </div>
+
+                        <a href="https://github.com/talha-meraj/BrainBites"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn">
+                            View Project
+                        </a>
+
+                    </article>
 
                 </div>
 
                 <p id="no-projects" class="hidden" role="status">
-                    No projects found in this category.
+                    No matching projects found.
+                    Try a different search or category.
                 </p>
+
             </div>
         </section>
+
 
         <!-- GitHub API Section -->
         <section id="github" class="section">
             <div class="container">
-                <h2>My GitHub Repositories</h2>
 
-                <p>
-                    Explore my latest public repositories
-                    directly from GitHub.
+                <h2>GitHub Activity</h2>
+
+                <p class="section-description">
+                    Explore my public repositories and
+                    development activity directly from GitHub.
                 </p>
 
-                <a
-                    href="https://github.com/M7MD-ALIBRAHIM"
+                <!-- GitHub Statistics Dashboard -->
+                <div class="stats-grid" id="github-stats">
+
+                    <div class="stat-card">
+                        <strong id="repo-count">--</strong>
+                        <p>Public Repositories</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <strong id="star-count">--</strong>
+                        <p>Total Stars</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <strong id="language-count">--</strong>
+                        <p>Primary Languages</p>
+                    </div>
+
+                </div>
+
+                <a href="https://github.com/M7MD-ALIBRAHIM"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="btn">
                     Visit My GitHub Profile
                 </a>
 
-                <!-- API Loading Message -->
+                <button id="refresh-repos"
+                    class="btn btn-outline"
+                    type="button">
+                    Refresh Repositories
+                </button>
+
+                <!-- API Feedback -->
                 <p id="github-loading" role="status">
                     Loading GitHub repositories...
                 </p>
 
-                <!-- API Error Message -->
-                <p
-                    id="github-error"
+                <p id="github-error"
                     class="hidden error"
                     role="alert">
                     Unable to load GitHub repositories.
@@ -179,74 +368,120 @@
                 </p>
 
                 <!-- Dynamic Repository Cards -->
-                <div
-                    id="github-repos"
+                <div id="github-repos"
                     class="projects-grid">
                 </div>
 
             </div>
         </section>
 
+
         <!-- Contact Section -->
         <section id="contact" class="section">
             <div class="container">
+
                 <h2>Contact Me</h2>
 
-                <p>
-                    Feel free to send me a message!
+                <p class="section-description">
+                    Have a question or an interesting project idea?
+                    Feel free to get in touch.
                 </p>
 
                 <form id="contact-form" novalidate>
 
-                    <label for="name">Name</label>
+                    <label for="name">Full Name</label>
+
                     <input
                         type="text"
                         id="name"
+                        name="name"
                         placeholder="Enter your name"
-                        required
-                    >
+                        autocomplete="name"
+                        required>
 
-                    <label for="email">Email</label>
+                    <label for="email">Email Address</label>
+
                     <input
                         type="email"
                         id="email"
+                        name="email"
                         placeholder="Enter your email"
-                        required
-                    >
+                        autocomplete="email"
+                        required>
 
                     <label for="message">Message</label>
+
                     <textarea
                         id="message"
+                        name="message"
                         rows="5"
+                        maxlength="500"
                         placeholder="Write your message"
-                        required
-                    ></textarea>
+                        required></textarea>
+
+                    <p id="character-count">
+                        0 / 500 characters
+                    </p>
 
                     <button type="submit" class="btn">
-                        Send Message
+                        Submit Message
                     </button>
 
-                    <p
-                        id="form-message"
+                    <p id="form-message"
                         role="status"
                         aria-live="polite">
                     </p>
 
+                    <p class="form-note">
+                        This contact form is a front-end
+                        demonstration and does not send emails.
+                    </p>
+
                 </form>
+
             </div>
         </section>
 
     </main>
 
+
+    <!-- Back to Top Button -->
+    <button
+        id="back-to-top"
+        class="hidden"
+        type="button"
+        aria-label="Back to top">
+        &#8593;
+    </button>
+
+
     <!-- Footer -->
     <footer>
-        <p>
-            &copy; 2026 Mohammed Alibrahim
-            | Student ID: 201934750
-        </p>
-    </footer>
 
-    <script src="js/script.js"></script>
+        <h3>Mohammed Alibrahim</h3>
+
+        <p>Personal Portfolio | KFUPM</p>
+
+        <div class="footer-links">
+
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+
+            <a href="https://github.com/M7MD-ALIBRAHIM"
+                target="_blank"
+                rel="noopener noreferrer">
+                GitHub
+            </a>
+
+        </div>
+
+        <p>
+            &copy; 2026 Mohammed Alibrahim.
+            All rights reserved.
+        </p>
+
+    </footer>
 
 </body>
 </html>

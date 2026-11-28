@@ -9,16 +9,16 @@ const greeting = document.getElementById("greeting");
 const currentHour = new Date().getHours();
 
 if (currentHour < 12) {
-    greeting.textContent = "Good Morning! Welcome to my portfolio.";
+    greeting.textContent = "Good Morning!";
 } else if (currentHour < 18) {
-    greeting.textContent = "Good Afternoon! Welcome to my portfolio.";
+    greeting.textContent = "Good Afternoon!";
 } else {
-    greeting.textContent = "Good Evening! Welcome to my portfolio.";
+    greeting.textContent = "Good Evening!";
 }
 
 
 // =====================================
-// 2. Dark Mode with Local Storage
+// 2. Dark Mode and Theme Preference
 // =====================================
 
 const themeToggle = document.getElementById("theme-toggle");
@@ -30,19 +30,19 @@ try {
         document.body.classList.add("dark-mode");
     }
 } catch (error) {
-    console.warn("Theme preference could not be loaded.");
+    console.warn("Unable to load theme preference.");
 }
 
 function updateThemeButton() {
     const isDark = document.body.classList.contains("dark-mode");
 
     themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
-    themeToggle.setAttribute("aria-pressed", String(isDark));
 }
 
 updateThemeButton();
 
 themeToggle.addEventListener("click", function () {
+
     document.body.classList.toggle("dark-mode");
 
     const isDark = document.body.classList.contains("dark-mode");
@@ -50,7 +50,7 @@ themeToggle.addEventListener("click", function () {
     try {
         localStorage.setItem("theme", isDark ? "dark" : "light");
     } catch (error) {
-        console.warn("Theme preference could not be saved.");
+        console.warn("Unable to save theme preference.");
     }
 
     updateThemeButton();
@@ -58,88 +58,128 @@ themeToggle.addEventListener("click", function () {
 
 
 // =====================================
-// 3. Project Filtering and Sorting
+// 3. Mobile Navigation Menu
+// =====================================
+
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+
+function closeMenu() {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+}
+
+menuToggle.addEventListener("click", function () {
+
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+});
+
+
+// =====================================
+// 4. Project Search, Filtering and Sorting
 // =====================================
 
 const filterButtons = document.querySelectorAll(".filter-btn");
 const projectsGrid = document.getElementById("projects-grid");
+
 const projectCards = Array.from(
-    document.querySelectorAll(".project-card")
+    projectsGrid.querySelectorAll(".project-card")
 );
+
+const projectSearch = document.getElementById("project-search");
 const sortProjects = document.getElementById("sort-projects");
+const projectCount = document.getElementById("project-count");
 const noProjects = document.getElementById("no-projects");
 
-// Store the current filter and sorting preferences
-let selectedCategory = "all";
-let selectedSort = "default";
-
-// Save the original order of project cards
-const originalOrder = new Map();
-
-projectCards.forEach(function (card, index) {
-    originalOrder.set(card, index);
-});
+// Application state
+const projectState = {
+    category: "all",
+    sort: "default",
+    search: ""
+};
 
 function updateProjects() {
 
-    // Sort the cards
     const sortedCards = [...projectCards];
 
-    sortedCards.sort(function (a, b) {
+    // Sort projects alphabetically
+    if (projectState.sort !== "default") {
 
-        const nameA = a.querySelector("h3").textContent.trim();
-        const nameB = b.querySelector("h3").textContent.trim();
+        sortedCards.sort(function (a, b) {
 
-        if (selectedSort === "az") {
-            return nameA.localeCompare(nameB);
-        }
+            const nameA = a.querySelector("h3").textContent.trim();
+            const nameB = b.querySelector("h3").textContent.trim();
 
-        if (selectedSort === "za") {
+            if (projectState.sort === "az") {
+                return nameA.localeCompare(nameB);
+            }
+
             return nameB.localeCompare(nameA);
-        }
+        });
+    }
 
-        return originalOrder.get(a) - originalOrder.get(b);
-    });
-
-    // Reorder the cards in the page
-    sortedCards.forEach(function (card) {
-        projectsGrid.appendChild(card);
-    });
-
-    // Filter the cards
     let visibleProjects = 0;
 
     sortedCards.forEach(function (card) {
 
         const category = card.dataset.category;
+        const title = card.querySelector("h3").textContent;
+        const description = card.querySelector("p").textContent;
 
-        const matches =
-            selectedCategory === "all" ||
-            selectedCategory === category;
+        const searchableText =
+            (title + " " + description).toLowerCase();
 
-        card.classList.toggle("hidden", !matches);
+        // Check selected category
+        const matchesCategory =
+            projectState.category === "all" ||
+            projectState.category === category;
 
-        if (matches) {
+        // Check search input
+        const matchesSearch =
+            searchableText.includes(projectState.search);
+
+        const isVisible = matchesCategory && matchesSearch;
+
+        card.classList.toggle("hidden", !isVisible);
+
+        if (isVisible) {
             visibleProjects++;
         }
+
+        projectsGrid.appendChild(card);
     });
 
+    // Update project count
+    projectCount.textContent =
+        `Showing ${visibleProjects} of ${projectCards.length} projects`;
+
+    // Display empty state
     noProjects.classList.toggle("hidden", visibleProjects > 0);
 }
 
-// Handle category button clicks
+// Category filtering
 filterButtons.forEach(function (button) {
-
-    button.setAttribute(
-        "aria-pressed",
-        String(button.classList.contains("active"))
-    );
 
     button.addEventListener("click", function () {
 
-        selectedCategory = button.dataset.filter;
+        projectState.category = button.dataset.filter;
 
         filterButtons.forEach(function (btn) {
+
             const isActive = btn === button;
 
             btn.classList.toggle("active", isActive);
@@ -150,9 +190,20 @@ filterButtons.forEach(function (button) {
     });
 });
 
-// Handle sorting changes
+// Live search
+projectSearch.addEventListener("input", function () {
+
+    projectState.search =
+        projectSearch.value.trim().toLowerCase();
+
+    updateProjects();
+});
+
+// Sorting
 sortProjects.addEventListener("change", function () {
-    selectedSort = sortProjects.value;
+
+    projectState.sort = sortProjects.value;
+
     updateProjects();
 });
 
@@ -160,164 +211,339 @@ updateProjects();
 
 
 // =====================================
-// 4. GitHub API Integration
+// 5. GitHub API and Statistics Dashboard
 // =====================================
 
 const githubUsername = "M7MD-ALIBRAHIM";
+
 const githubRepos = document.getElementById("github-repos");
 const githubLoading = document.getElementById("github-loading");
 const githubError = document.getElementById("github-error");
 
+const repoCount = document.getElementById("repo-count");
+const starCount = document.getElementById("star-count");
+const languageCount = document.getElementById("language-count");
+
+const refreshRepos = document.getElementById("refresh-repos");
+
+// Calculate GitHub statistics
+function updateGitHubStats(repositories) {
+
+    const totalStars = repositories.reduce(function (total, repo) {
+        return total + repo.stargazers_count;
+    }, 0);
+
+    const languages = new Set(
+        repositories
+            .map(function (repo) {
+                return repo.language;
+            })
+            .filter(Boolean)
+    );
+
+    repoCount.textContent = repositories.length;
+    starCount.textContent = totalStars;
+    languageCount.textContent = languages.size;
+}
+
+// Create a repository card
+function createRepositoryCard(repo) {
+
+    const card = document.createElement("article");
+    card.className = "github-card";
+
+    const title = document.createElement("h3");
+    title.textContent = repo.name;
+
+    const description = document.createElement("p");
+    description.textContent =
+        repo.description || "No description available.";
+
+    const language = document.createElement("span");
+    language.className = "github-language";
+    language.textContent =
+        repo.language || "Language not specified";
+
+    const stars = document.createElement("p");
+    stars.textContent = `★ ${repo.stargazers_count} stars`;
+
+    const link = document.createElement("a");
+    link.href = repo.html_url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "View Repository →";
+
+    card.append(
+        title,
+        description,
+        language,
+        stars,
+        link
+    );
+
+    return card;
+}
+
+// Fetch GitHub repositories
 async function loadGitHubRepositories() {
 
     githubLoading.classList.remove("hidden");
     githubError.classList.add("hidden");
+
+    refreshRepos.disabled = true;
+    refreshRepos.textContent = "Loading...";
+
     githubRepos.replaceChildren();
 
+    repoCount.textContent = "--";
+    starCount.textContent = "--";
+    languageCount.textContent = "--";
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(function () {
+        controller.abort();
+    }, 10000);
+
     try {
+
         const response = await fetch(
-            `https://api.github.com/users/${githubUsername}/repos?per_page=100&sort=updated`
+            `https://api.github.com/users/${githubUsername}/repos?per_page=100&sort=updated`,
+            { signal: controller.signal }
         );
 
         if (!response.ok) {
-            throw new Error("GitHub API returned an error.");
+
+            if (response.status === 403 ||
+                response.status === 429) {
+
+                throw new Error(
+                    "GitHub request limit reached. Please try again later."
+                );
+            }
+
+            throw new Error(
+                "Unable to retrieve GitHub repositories."
+            );
         }
 
         const repositories = await response.json();
 
         if (!Array.isArray(repositories)) {
-            throw new Error("Unexpected GitHub API response.");
+            throw new Error("Unexpected API response.");
         }
 
-        // Show the 6 most recently updated public repositories
+        // Update dashboard
+        updateGitHubStats(repositories);
+
+        // Select recently updated non-fork repositories
         const latestRepos = repositories
             .filter(function (repo) {
                 return !repo.fork;
             })
             .sort(function (a, b) {
-                return new Date(b.updated_at) - new Date(a.updated_at);
+                return new Date(b.updated_at) -
+                       new Date(a.updated_at);
             })
             .slice(0, 6);
 
         if (latestRepos.length === 0) {
+
             githubError.textContent =
-                "No public repositories are available to display.";
+                "No public original repositories found.";
+
             githubError.classList.remove("hidden");
             return;
         }
 
+        // Render cards efficiently
+        const fragment = document.createDocumentFragment();
+
         latestRepos.forEach(function (repo) {
-
-            // Create repository card
-            const card = document.createElement("div");
-            card.className = "github-card";
-
-            const title = document.createElement("h3");
-            title.textContent = repo.name;
-
-            const description = document.createElement("p");
-            description.textContent =
-                repo.description || "No description available.";
-
-            const language = document.createElement("span");
-            language.className = "github-language";
-            language.textContent =
-                repo.language || "Language not specified";
-
-            const linkContainer = document.createElement("p");
-
-            const link = document.createElement("a");
-            link.href = repo.html_url;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.textContent = "View Repository";
-
-            linkContainer.appendChild(link);
-
-            card.appendChild(title);
-            card.appendChild(description);
-            card.appendChild(language);
-            card.appendChild(linkContainer);
-
-            githubRepos.appendChild(card);
+            fragment.appendChild(createRepositoryCard(repo));
         });
 
+        githubRepos.appendChild(fragment);
+
     } catch (error) {
+
         console.error("GitHub API error:", error);
 
-        githubError.textContent =
-            "Unable to load GitHub repositories. " +
-            "Please check your internet connection and try again.";
+        if (error.name === "AbortError") {
+
+            githubError.textContent =
+                "The request took too long. Please try again.";
+
+        } else if (
+            error.message.includes("request limit")
+        ) {
+
+            githubError.textContent = error.message;
+
+        } else {
+
+            githubError.textContent =
+                "Unable to load GitHub repositories. " +
+                "Check your internet connection and try again.";
+        }
 
         githubError.classList.remove("hidden");
 
     } finally {
+
+        clearTimeout(timeout);
+
         githubLoading.classList.add("hidden");
+
+        refreshRepos.disabled = false;
+        refreshRepos.textContent = "Refresh Repositories";
     }
 }
+
+// Refresh button
+refreshRepos.addEventListener("click", loadGitHubRepositories);
 
 // Load repositories when the page opens
 loadGitHubRepositories();
 
 
 // =====================================
-// 5. Contact Form Validation
+// 6. Contact Form and Character Counter
 // =====================================
 
 const contactForm = document.getElementById("contact-form");
 const formMessage = document.getElementById("form-message");
 
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const messageInput = document.getElementById("message");
+
+const characterCount = document.getElementById("character-count");
+
+// Update character counter
+function updateCharacterCount() {
+
+    characterCount.textContent =
+        `${messageInput.value.length} / 500 characters`;
+}
+
+messageInput.addEventListener("input", updateCharacterCount);
+
+updateCharacterCount();
+
+// Display form feedback
+function showFormFeedback(message, type) {
+
+    formMessage.textContent = message;
+
+    formMessage.classList.remove("success", "error");
+    formMessage.classList.add(type);
+}
+
+// Validate contact form
 contactForm.addEventListener("submit", function (event) {
 
     event.preventDefault();
-
-    const nameInput = document.getElementById("name");
-    const emailInput = document.getElementById("email");
-    const messageInput = document.getElementById("message");
 
     const name = nameInput.value.trim();
     const email = emailInput.value.trim();
     const message = messageInput.value.trim();
 
-    formMessage.classList.remove("success", "error");
-
-    // Check required fields
     if (!name || !email || !message) {
 
-        formMessage.textContent =
-            "Please complete all fields before submitting.";
+        showFormFeedback(
+            "Please complete all fields.",
+            "error"
+        );
 
-        formMessage.classList.add("error");
         return;
     }
 
-    // Check email format
+    if (name.length < 2) {
+
+        showFormFeedback(
+            "Please enter a valid name.",
+            "error"
+        );
+
+        nameInput.focus();
+        return;
+    }
+
     if (!emailInput.checkValidity()) {
 
-        formMessage.textContent =
-            "Please enter a valid email address.";
+        showFormFeedback(
+            "Please enter a valid email address.",
+            "error"
+        );
 
-        formMessage.classList.add("error");
+        emailInput.focus();
         return;
     }
 
-    // Check message length
     if (message.length < 10) {
 
-        formMessage.textContent =
-            "Your message must contain at least 10 characters.";
+        showFormFeedback(
+            "Your message must contain at least 10 characters.",
+            "error"
+        );
 
-        formMessage.classList.add("error");
+        messageInput.focus();
         return;
     }
 
-    // Display success feedback
-    formMessage.textContent =
-        "Thank you, " + name +
-        "! Your form was completed successfully. " +
-        "This demo does not send messages.";
+    if (message.length > 500) {
 
-    formMessage.classList.add("success");
+        showFormFeedback(
+            "Your message cannot exceed 500 characters.",
+            "error"
+        );
+
+        messageInput.focus();
+        return;
+    }
+
+    showFormFeedback(
+        `Thank you, ${name}! Your form was completed successfully. ` +
+        "This demonstration does not send emails.",
+        "success"
+    );
 
     contactForm.reset();
+    updateCharacterCount();
+});
+
+
+// =====================================
+// 7. Back to Top Button
+// =====================================
+
+const backToTop = document.getElementById("back-to-top");
+
+function updateBackToTop() {
+
+    backToTop.classList.toggle(
+        "hidden",
+        window.scrollY < 400
+    );
+}
+
+window.addEventListener(
+    "scroll",
+    updateBackToTop,
+    { passive: true }
+);
+
+updateBackToTop();
+
+backToTop.addEventListener("click", function () {
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    window.scrollTo({
+        top: 0,
+        behavior: reducedMotion ? "auto" : "smooth"
+    });
 });
