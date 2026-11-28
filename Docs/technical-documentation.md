@@ -1,56 +1,78 @@
-# Technical Documentation – Assignment 3
+# Technical Documentation – Assignment 4
 
 ## 1. Project Overview
 
-This project is an improved personal portfolio website developed using HTML, CSS, and JavaScript. Assignment 3 adds advanced features such as GitHub API integration, project sorting, state management, and improved error handling.
+This project is the final version of my personal portfolio website. It combines the functionality developed in previous assignments with a professional design, improved performance, and additional interactive features.
 
 ## 2. Technologies Used
 
-- **HTML:** Structures the website and its sections.
-- **CSS:** Handles styling, animations, and responsive design.
-- **JavaScript:** Implements dynamic features, sorting, filtering, and form validation.
-- **GitHub REST API:** Retrieves public repositories.
-- **localStorage:** Saves the user's dark/light mode preference.
+- **HTML5:** Website structure and content.
+- **CSS3:** Styling, animations, responsive design, and theme management.
+- **JavaScript:** Interactive features, application logic, and API integration.
+- **GitHub REST API:** Retrieves public repositories and statistics.
+- **localStorage:** Stores the user's theme preference.
+- **GitHub Pages:** Hosts the website publicly.
 
-## 3. Main Features
+## 3. Main Technical Features
+
+### Project Search, Filtering, and Sorting
+
+A JavaScript state object manages the selected category, search input, and sorting option. These features work together to display matching projects and update the project counter dynamically.
 
 ### GitHub API Integration
 
-The website uses JavaScript `fetch()` and `async/await` to retrieve public repositories from my GitHub account. It displays up to six repositories with their names, descriptions, programming languages, and links.
+The website uses `fetch()` and `async/await` to retrieve public repositories. It calculates repository statistics, total stars, and the number of distinct primary programming languages using JavaScript.
 
-### Project Filtering and Sorting
-
-Users can filter projects by category and sort them alphabetically (A–Z or Z–A). JavaScript updates the displayed projects based on user selections.
+The refresh button allows users to reload repository information.
 
 ### State Management
 
-The website uses `localStorage` to remember the selected theme after refreshing. JavaScript also tracks the current project filter and sorting option.
+The website uses `localStorage` to save the selected light or dark theme. A centralized JavaScript object manages project search, filtering, and sorting preferences during the session.
 
-### Form Validation
+### Contact Form Validation
 
-The contact form checks for empty fields, validates the email format, and requires a message of at least 10 characters. It displays appropriate success or error messages without sending data to a server.
+The contact form validates the name, email address, and message length. It includes a live character counter and displays appropriate feedback. The form is a demonstration and does not send actual emails.
 
 ### Error Handling
 
-The GitHub API uses `try`, `catch`, and `finally` to handle requests. The website displays loading messages and helpful error messages if the API fails.
+The GitHub API integration uses `try`, `catch`, and `finally` to handle failed requests. It also includes a 10-second timeout, loading messages, and rate-limit feedback.
 
 ## 4. Performance and Responsive Design
 
-The website uses lightweight HTML, CSS, and JavaScript without external frameworks. Only six GitHub repositories are displayed to keep the interface simple.
+The website uses several techniques to improve performance and maintainability:
 
-CSS Grid, Flexbox, and media queries make the website responsive across desktop, tablet, and mobile devices.
+- CSS variables to reduce repeated styling.
+- DocumentFragment for efficient repository card rendering.
+- A maximum of six displayed GitHub repository cards.
+- Lightweight code without external frameworks.
+- CSS Grid, Flexbox, and media queries for responsive layouts.
+- Reduced-motion support for accessibility.
 
 ## 5. Testing and Verification
 
-The website should be tested by checking:
+The main testing areas include:
 
-- GitHub repositories load correctly.
-- Project filtering and sorting work together.
-- Dark mode remains active after refreshing.
-- Contact form validation displays correct messages.
-- The layout adapts to different screen sizes.
-- Lighthouse performance and accessibility results.
+- Project search, filtering, and sorting.
+- GitHub API integration and statistics.
+- Dark mode persistence.
+- Contact form validation and character counter.
+- Mobile navigation and responsive layouts.
+- Browser compatibility and Lighthouse performance.
 
-## 6. Conclusion
+## 6. Deployment
 
-Assignment 3 improved my portfolio website by adding external API integration, advanced JavaScript functionality, state management, and error handling. These improvements helped me develop a more interactive and efficient web application.
+The website is deployed using GitHub Pages from the main branch of the Assignment 4 repository.
+
+**Live Website:**
+
+https://m7md-alibrahim.github.io/201934750-Mohammed-Alibrahim-Assignment-4/
+
+## 7. Limitations and Future Improvements
+
+The contact form currently operates without a backend. GitHub statistics are calculated from a maximum of 100 retrieved repositories.
+
+Future improvements could include a functional email service, additional projects, and API pagination.
+
+## 8. Conclusion
+
+Assignment 4 combines the knowledge gained throughout the previous assignments into a professional, interactive, responsive, and publicly accessible portfolio website.

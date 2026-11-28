@@ -1,48 +1,50 @@
-# AI Usage Report – Assignment 3
+# AI Usage Report – Assignment 4
+
+**Name:** Mohammed Alibrahim  
+**ID:** 201934750  
+**AI Tool:** ChatGPT
 
 ## 1. AI Tools Used and Purpose
 
-I used ChatGPT to help improve my portfolio website from Assignment 2.
+I used ChatGPT to assist with developing the final version of my personal portfolio website.
 
-ChatGPT assisted me with:
+ChatGPT helped me with:
 
-- Understanding Assignment 3 requirements.
-- Adding GitHub API integration using JavaScript.
-- Implementing project filtering and sorting.
-- Improving error handling and form validation.
-- Adding CSS styling for the new features.
+- Understanding Assignment 4 requirements.
+- Improving the website design and responsive layout.
+- Implementing live project search and GitHub statistics.
+- Improving state management, error handling, and form validation.
+- Understanding performance optimization techniques.
+- Deploying the website using GitHub Pages.
 - Preparing project documentation.
 
 ## 2. Benefits and Challenges
 
-ChatGPT helped me understand advanced JavaScript concepts and provided code examples that made development easier.
+ChatGPT provided code suggestions and explanations that supported the development process and helped me understand advanced web development concepts.
 
-One challenging concept was understanding how `fetch()` and `async/await` work when retrieving information from an external API.
-
-Another important concept was combining project filtering and sorting while maintaining the selected options.
+One challenging aspect was combining project search, filtering, and sorting while maintaining consistent application state. Another was improving API error handling and calculating GitHub statistics.
 
 ## 3. Learning Outcomes
 
 Through this assignment, I learned about:
 
-- Fetching external API data using JavaScript.
-- Using `async/await` and `try/catch` for asynchronous operations.
-- Filtering and sorting arrays.
-- Managing application state using JavaScript and `localStorage`.
-- Improving website performance and handling errors.
+- Professional and responsive website design.
+- CSS variables and theme management.
+- Centralized JavaScript state management.
+- API integration and data processing.
+- Performance optimization using DocumentFragment.
+- Website deployment using GitHub Pages.
 
 ## 4. Responsible AI Usage and Modifications
 
-I used ChatGPT to generate example code and suggestions for my portfolio website.
+I used AI-generated code and suggestions as a starting point for improving my portfolio.
 
-I reviewed the code to understand how the new features work.
-
-I used AI as a learning and development tool and reviewed its suggestions before incorporating them into my project.
+I used AI as a development and learning tool rather than a replacement for understanding the code.
 
 ## 5. AI Usage Declaration
 
 **Name:** Mohammed Alibrahim  
-**Student ID:** 201934750  
-**Date:** 21/11/2026
+**ID:** 201934750  
+**Date:** 28 November 2026
 
 I declare that this report and the attached evidence document all of my AI use in this assignment, with complete and unedited conversations, and that I understand and can explain all the code I submitted. I understand that undeclared AI use or a false declaration will be treated as plagiarism according to KFUPM regulations.

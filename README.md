@@ -1,4 +1,4 @@
-# Personal Portfolio Website – Assignment 3
+# Personal Portfolio Website – Assignment 4
 
 **Name:** Mohammed Alibrahim  
 **ID:** 201934750  
@@ -6,71 +6,73 @@
 
 ## 1. Project Description
 
-This project is a personal portfolio website developed using HTML, CSS, and JavaScript. It is a continuation of Assignments 1 and 2, with additional advanced functionality to improve the website's interactivity, performance, and user experience.
+This project is the final version of my personal portfolio website, developed using HTML, CSS, and JavaScript. It builds on Assignments 1, 2, and 3 by combining previous functionality with a professional design, improved usability, and additional interactive features.
 
-The website contains four main sections: About Me, Projects, GitHub Repositories, and Contact.
+The website is publicly deployed using GitHub Pages.
 
-### Main Features
+## 2. Main Features
 
-- **GitHub API Integration:** Fetches and displays up to six recently updated public repositories from my GitHub account.
-- **Project Filtering and Sorting:** Allows visitors to filter projects by category and sort them alphabetically.
-- **Dark/Light Mode:** Allows users to switch between themes and saves their preference using localStorage.
-- **Dynamic Greeting:** Displays a greeting based on the current time of day.
-- **Contact Form Validation:** Checks user inputs and displays appropriate success or error messages.
-- **Error Handling:** Displays a helpful message if GitHub repositories cannot be loaded.
-- **Responsive Design:** Adapts the layout for desktop, tablet, and mobile devices.
-- **Animations:** Includes smooth transitions and hover effects.
+- **Professional Design:** Modern layout, improved navigation, and consistent styling.
+- **Technical Skills:** Displays my technical skills and development tools.
+- **Live Project Search:** Allows visitors to search, filter, and sort projects.
+- **GitHub API Integration:** Automatically displays public repositories and GitHub statistics.
+- **Dark/Light Mode:** Saves the user's preferred theme using localStorage.
+- **Contact Form:** Includes input validation, feedback messages, and a live character counter.
+- **Responsive Design:** Supports desktop, tablet, and mobile devices.
+- **Error Handling:** Provides helpful feedback when API requests fail.
+- **Back-to-Top Button:** Allows users to return to the top of the website easily.
 
-## 2. Technologies Used
+## 3. Technologies Used
 
-- **HTML5:** Website structure and content.
-- **CSS3:** Styling, responsive design, and animations.
-- **JavaScript:** Dynamic content, filtering, sorting, API requests, and form validation.
-- **GitHub REST API:** Retrieves public repository information.
-- **localStorage:** Saves the user's theme preference.
+- HTML5
+- CSS3
+- JavaScript
+- GitHub REST API
+- localStorage
+- Git and GitHub
+- GitHub Pages
 
-## 3. Setup Instructions
+## 4. Setup Instructions
 
 To run the website locally:
 
 1. Download or clone the GitHub repository.
-2. Extract the ZIP file if downloaded.
-3. Open the project folder in Visual Studio Code.
-4. Open `index.html` using Live Server or a web browser.
-5. Make sure you have an internet connection to load GitHub repository data.
+2. Open the project folder in Visual Studio Code.
+3. Open `index.html` in a browser or use Live Server.
+4. Ensure an internet connection is available for GitHub API integration.
 
-No additional libraries or package installations are required.
+No additional frameworks or package installations are required.
 
-## 4. How to Use the Website
+## 5. User Guide
 
-Visitors can navigate between the About Me, Projects, GitHub Repositories, and Contact sections using the navigation bar.
+Visitors can navigate between the About, Skills, Projects, GitHub, and Contact sections using the navigation bar.
 
-In the Projects section, visitors can filter projects by category and sort them alphabetically.
+Users can search, filter, and sort projects, switch between light and dark themes, refresh GitHub repository data, and interact with the contact form.
 
-The GitHub section automatically retrieves public repositories and displays their names, descriptions, programming languages, and repository links.
+The contact form is a front-end demonstration and does not send actual emails.
 
-Visitors can also switch between light and dark mode. Their preference is saved and restored when they revisit the website.
+## 6. Performance and Compatibility
 
-The Contact section provides a form with input validation and confirmation messages. This is a front-end demonstration, so messages are not actually sent or stored.
+The website uses lightweight code, CSS variables, responsive layouts, and efficient JavaScript rendering to improve performance and maintainability.
 
-## 5. Performance Optimization
+Google Lighthouse was used to evaluate the website's performance, accessibility, best practices, and SEO.
 
-The website uses lightweight HTML, CSS, and JavaScript without external frameworks.
+## 7. AI Usage Summary
 
-The GitHub section displays a maximum of six repositories to keep the interface simple and reduce the number of rendered cards.
+I used ChatGPT to assist with improving the website design, implementing new interactive features, optimizing JavaScript, and preparing documentation.
 
-JavaScript functions are organized to avoid unnecessary repetition, and CSS media queries provide responsive layouts.
+AI-generated suggestions were used to support the development process and improve my understanding of web development concepts.
 
-## 6. AI Usage Summary
+Further details about AI usage, modifications, and verification are provided in `Docs/ai-usage-report.md`.
 
-I used ChatGPT (GPT-6) to assist with understanding Assignment 3 requirements, improving the portfolio website, and implementing advanced JavaScript functionality.
+## 8. Live Deployment
 
-ChatGPT provided suggestions and example code for GitHub API integration, project filtering and sorting, error handling, and performance improvements.
+The website is publicly accessible through GitHub Pages.
 
-I used these suggestions as a starting point for my development and reviewed the code to understand how the features work.
+**Live Website:**
 
-Further details about AI assistance, modifications, and verification are documented in `docs/ai-usage-report.md`.
+https://m7md-alibrahim.github.io/201934750-Mohammed-Alibrahim-Assignment-4/
 
-7. GitHub Profile
+**GitHub Repository:**
 
-GitHub: https://github.com/M7MD-ALIBRAHIM
+https://github.com/M7MD-ALIBRAHIM/201934750-Mohammed-Alibrahim-Assignment-4
