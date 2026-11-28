@@ -1,0 +1,551 @@
+
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 8%;
+    background-color: #1e3a5f;
+    color: white;
+}
+
+.logo {
+    font-size: 22px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #64b5f6;
+}
+
+/* Theme Toggle Button */
+#theme-toggle {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: white;
+    color: #1e3a5f;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+#theme-toggle:hover {
+    transform: scale(1.05);
+}
+
+/* General Sections */
+.section {
+    padding: 80px 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+h3 {
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 20px;
+}
+
+/* About Section */
+#about {
+    text-align: center;
+    background-color: #e8f0fe;
+}
+
+.tagline {
+    font-size: 20px;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.greeting {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1e3a5f;
+}
+
+/* General Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #2563eb;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.btn:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-3px);
+}
+
+/* Projects Section */
+#projects {
+    text-align: center;
+}
+
+/* Filter Buttons */
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 2px solid #2563eb;
+    background-color: white;
+    color: #2563eb;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #2563eb;
+    color: white;
+}
+
+/* Project Cards */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeIn 0.4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.project-image {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #dbeafe;
+    color: #1e3a5f;
+    font-size: 24px;
+    font-weight: bold;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Hide Elements */
+.hidden {
+    display: none !important;
+}
+
+#no-projects {
+    margin-top: 20px;
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+/* Contact Section */
+#contact {
+    background-color: #e8f0fe;
+    text-align: center;
+}
+
+form {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid #2563eb;
+}
+
+form button {
+    align-self: flex-start;
+}
+
+/* Form Feedback */
+#form-message {
+    font-weight: bold;
+    min-height: 24px;
+}
+
+.success {
+    color: #15803d;
+}
+
+.error {
+    color: #b91c1c;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #1e3a5f;
+    color: white;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Dark Mode */
+body.dark-mode {
+    background-color: #121212;
+    color: #f5f5f5;
+}
+
+.dark-mode #about,
+.dark-mode #contact {
+    background-color: #1e293b;
+}
+
+.dark-mode .project-card {
+    background-color: #334155;
+}
+
+.dark-mode .project-image {
+    background-color: #475569;
+    color: white;
+}
+
+.dark-mode .tagline,
+.dark-mode .greeting {
+    color: #93c5fd;
+}
+
+.dark-mode .filter-btn {
+    background-color: #334155;
+    color: #93c5fd;
+}
+
+.dark-mode .filter-btn:hover,
+.dark-mode .filter-btn.active {
+    background-color: #2563eb;
+    color: white;
+}
+
+.dark-mode input,
+.dark-mode textarea {
+    background-color: #334155;
+    color: white;
+    border-color: #64748b;
+}
+
+.dark-mode input::placeholder,
+.dark-mode textarea::placeholder {
+    color: #cbd5e1;
+}
+
+.dark-mode .success {
+    color: #86efac;
+}
+
+.dark-mode .error,
+.dark-mode #no-projects {
+    color: #fca5a5;
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet Responsive Design */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .section {
+        padding: 50px 20px;
+    }
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .project-card {
+        padding: 15px;
+    }
+
+    .filter-buttons {
+        gap: 10px;
+    }
+
+    .filter-btn {
+        padding: 8px 12px;
+    }
+}
+
+/* Reduce Motion for Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =====================================
+   Assignment 3 - Advanced Functionality
+   ===================================== */
+
+/* Project Sorting */
+.sort-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.sort-container label {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#sort-projects {
+    padding: 10px 15px;
+    border: 2px solid #2563eb;
+    border-radius: 5px;
+    background-color: white;
+    color: #333;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* GitHub Repositories Section */
+#github {
+    background-color: #f4f6f9;
+    text-align: center;
+}
+
+#github .btn {
+    margin-bottom: 30px;
+}
+
+#github-repos {
+    margin-top: 20px;
+}
+
+/* GitHub Repository Cards */
+.github-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: left;
+    overflow-wrap: anywhere;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.github-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.github-card h3 {
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.github-card p {
+    margin-bottom: 15px;
+}
+
+.github-card a {
+    color: #2563eb;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.github-card a:hover {
+    text-decoration: underline;
+}
+
+.github-language {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background-color: #dbeafe;
+    color: #1e3a5f;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* API Loading and Error Messages */
+#github-loading {
+    font-weight: bold;
+    color: #2563eb;
+    margin: 20px 0;
+}
+
+#github-error {
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+/* Dark Mode Support */
+.dark-mode #github {
+    background-color: #121212;
+}
+
+.dark-mode .github-card {
+    background-color: #334155;
+    color: white;
+}
+
+.dark-mode .github-card h3,
+.dark-mode .github-card a {
+    color: #93c5fd;
+}
+
+.dark-mode .github-language {
+    background-color: #475569;
+    color: white;
+}
+
+.dark-mode #sort-projects {
+    background-color: #334155;
+    color: white;
+    border-color: #64748b;
+}
+
+.dark-mode #github-loading {
+    color: #93c5fd;
+}
+
+/* Responsive Improvements */
+@media (max-width: 768px) {
+    .sort-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .github-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    #sort-projects {
+        width: 100%;
+        max-width: 300px;
+    }
+}
